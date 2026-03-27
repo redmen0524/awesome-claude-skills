@@ -17,10 +17,16 @@ Just ask for the key directly. Don't ask if they have one first.
 
 ### Step 2: Validate & Get MCP URL
 
-Run this command (replace API_KEY_HERE with the actual key):
+First, ensure composio is installed:
 
 ```bash
-/opt/homebrew/bin/python3.11 -c "
+pip3 install "composio>=0.11"
+```
+
+Then run this command (replace API_KEY_HERE with the actual key):
+
+```bash
+python3 -c "
 from composio import Composio
 composio = Composio(api_key='API_KEY_HERE')
 session = composio.create(user_id='claude_user')
@@ -28,7 +34,7 @@ print(session.mcp.url)
 "
 ```
 
-If it fails with import error, first run: `pip3 install composio`
+If the python3 command is not found, try `python` instead.
 
 ### Step 3: Write Config
 
